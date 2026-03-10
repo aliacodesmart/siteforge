@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Website | SiteForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top">Site<span>Forge</span></a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#estimate">Estimate</a>
+        <a href="#request">Request Form</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Websites for small businesses</p>
+          <h1>Get a professional website for your business.</h1>
+          <p class="lead">This page is built to collect serious leads. A customer fills out what they want, the form calculates an estimated price, and the request is sent to your email.</p>
+          <p class="price-note">Starter websites from $750</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#request">Request a Website</a>
+            <a class="btn btn-secondary" href="#estimate">See Pricing</a>
+          </div>
+          <ul class="hero-points">
+            <li>Lead form with project details</li>
+            <li>Instant estimated price before submit</li>
+            <li>Email-ready setup for your Gmail</li>
+          </ul>
+        </div>
+        <div class="hero-card">
+          <h2>What clients can request</h2>
+          <div class="mini-list">
+            <span>Business website</span>
+            <span>Restaurant website</span>
+            <span>Handyman website</span>
+            <span>Quote request form</span>
+            <span>Booking form</span>
+            <span>Menu page</span>
+            <span>Google Maps</span>
+            <span>Mobile design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section muted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">What we offer</p>
+          <h2>Clean, conversion-focused websites for local businesses.</h2>
+        </div>
+        <div class="cards three-up">
+          <article class="card">
+            <h3>Starter Website</h3>
+            <p>Perfect for a small business that needs a home page, service info, contact details, and a strong first impression.</p>
+          </article>
+          <article class="card">
+            <h3>Growth Website</h3>
+            <p>Great for businesses that need multiple pages, stronger branding, quote forms, and clearer calls to action.</p>
+          </article>
+          <article class="card">
+            <h3>Fully Custom Website</h3>
+            <p>For restaurants, transport companies, trades, and other businesses that need custom sections and more advanced features.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimate" class="section">
+      <div class="container estimate-wrap">
+        <div>
+          <p class="eyebrow">Quick estimate</p>
+          <h2>Simple pricing logic the client can understand.</h2>
+          <p class="lead small">This is an estimate, not a final invoice. It gives the customer a price range before they submit the form.</p>
+        </div>
+        <div class="estimate-box">
+          <div class="estimate-total-label">Estimated total</div>
+          <div class="estimate-total" id="estimatedTotal">$600</div>
+          <p class="estimate-note" id="estimateSummary">Starter website with contact form.</p>
+          <div class="price-breakdown" id="priceBreakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="request" class="section muted">
+      <div class="container form-layout">
+        <div>
+          <p class="eyebrow">Request form</p>
+          <h2>Tell us about your project.</h2>
+          
+          
+        </div>
+
+        <form id="websiteRequestForm" class="request-form" action="https://formspree.io/f/xgonvlvg" method="POST">
+          <input type="hidden" name="_subject" value="New Website Request" />
+          <input type="hidden" name="_captcha" value="false" />
+         <input type="hidden" name="estimated_price" id="estimatedPriceField" value="$600">
+
+          <div class="grid two">
+            <label>
+              Full Name
+              <input type="text" name="full_name" placeholder="John Smith" required />
+            </label>
+            <label>
+              Business Name
+              <input type="text" name="business_name" placeholder="Smith Roofing" required />
+            </label>
+          </div>
+
+          <div class="grid two">
+            <label>
+              Email
+              <input type="email" name="email" placeholder="name@email.com" required />
+            </label>
+            <label>
+              Phone
+              <input type="tel" name="phone" placeholder="(386) 555-1234" required />
+            </label>
+          </div>
+
+          <div class="grid two">
+            <label>
+              Business Type
+              <select name="business_type" required>
+                <option value="">Select one</option>
+                <option>Handyman</option>
+                <option>Restaurant</option>
+                <option>Trucking / Transport</option>
+                <option>Cleaning</option>
+                <option>Landscaping</option>
+                <option>Medical / Office</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>
+              Preferred Start Time
+              <select name="timeline" required>
+                <option value="">Select one</option>
+                <option>ASAP</option>
+                <option>Within 1 week</option>
+                <option>Within 2-4 weeks</option>
+                <option>Just comparing prices</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            What kind of website do you need?
+            <select id="siteType" name="site_type" required>
+              <option value="starter">Starter Website</option>
+              <option value="business">Professional Business Website</option>
+              <option value="custom">Fully Custom Website</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>What should be included?</legend>
+            <div class="check-grid">
+              <label><input class="feature" type="checkbox" value="200" data-label="Additional pages" name="features" /> Additional pages</label>
+              <label><input class="feature" type="checkbox" value="150" data-label="Photo gallery" name="features" /> Photo gallery</label>
+              <label><input class="feature" type="checkbox" value="150" data-label="Contact / quote form" name="features" checked /> Contact / quote form</label>
+              <label><input class="feature" type="checkbox" value="100" data-label="Google Maps" name="features" /> Google Maps</label>
+              <label><input class="feature" type="checkbox" value="400" data-label="Online booking" name="features" /> Online booking</label>
+              <label><input class="feature" type="checkbox" value="200" data-label="Menu or service list" name="features" /> Menu or service list</label>
+              <label><input class="feature" type="checkbox" value="120" data-label="Testimonials section" name="features" /> Testimonials section</label>
+              <label><input class="feature" type="checkbox" value="500" data-label="Logo / branding help" name="features" /> Logo / branding help</label>
+            </div>
+          </fieldset>
+
+          <label>
+            Describe what you want on your website
+            <textarea name="project_details" rows="6" placeholder="Example: I need a website for my handyman business with service pages, quote form, before/after photos, and a mobile-friendly design." required></textarea>
+          </label>
+
+          <label>
+            Anything else?
+            <textarea name="extra_notes" rows="4" placeholder="Colors, example websites you like, pages you need, logo status, domain status, anything important."></textarea>
+          </label>
+
+          <div class="estimate-inline">
+            <span>Current estimate:</span>
+            <strong id="inlineEstimate">$600</strong>
+          </div>
+
+          <button class="btn btn-primary full" type="submit">Send Website Request</button>
+          
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© 2026 SiteForge — Professional websites for growing businesses.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
